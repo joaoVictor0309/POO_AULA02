@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2</title>
+</head>
+<body>
+    <script>
+        class Veiculo {
+            constructor(marca, modelo) {
+                this.marca = marca;
+                this.modelo = modelo;
+            }
+            ligar() {
+                return `${this.marca} ${this.modelo} está ligando... Vrum!`;
+            }
+        }
+        class Carro extends Veiculo {
+            constructor(marca, modelo, portas = 4) {
+                super(marca, modelo);
+                this.portas = portas;
+            }
+            acelerar() {
+                return `${this.marca} ${this.modelo} está acelerando na pista!`;
+            }
+        }
+        class Moto extends Veiculo {
+            constructor(marca, modelo, cilindradas) {
+                super(marca, modelo);
+                this.cilindradas = cilindradas;
+            }
+            empinar() {
+                return `${this.marca} ${this.modelo} empinou a roda dianteira!`;
+            }
+        }
+        const carro = new Carro("Toyota", "Corolla");
+        console.log(carro.ligar());
+        console.log(carro.acelerar());
+        const moto = new Moto("Honda", "CB500", 500);
+        console.log(moto.ligar());
+        console.log(moto.empinar());
+    </script>
+</body>
+</html>

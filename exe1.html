@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1</title>
+</head>
+<body>
+    <script>
+        class ContaBancaria {
+            #saldo;
+            constructor(saldoInicial = 0) {
+                this.#saldo = saldoInicial;
+            }
+            depositar(valor) {
+                if (typeof valor !== "number" || valor <= 0) {
+                    throw new Error("O valor do depósito deve ser um número positivo.");
+                }
+                this.#saldo += valor;
+                return this.#saldo;
+            }
+            sacar(valor) {
+                if (typeof valor !== "number" || valor <= 0) {
+                    throw new Error("O valor do saque deve ser um número positivo.");
+                }
+                if (valor > this.#saldo) {
+                    throw new Error("Saldo insuficiente para realizar o saque.");
+                }
+                this.#saldo -= valor;
+                return this.#saldo;
+            }
+            get saldo() {
+                return `R$ ${this.#saldo.toFixed(2).replace(".", ",")}`;
+            }
+        }
+        const conta = new ContaBancaria(100);
+        console.log(`Saldo inicial: ${conta.saldo}`);
+        conta.depositar(50);
+        console.log(`Após depósito de R$ 50,00: ${conta.saldo}`);
+        conta.sacar(30);
+        console.log(`Após saque de R$ 30,00: ${conta.saldo}`);
+        try {
+            conta.sacar(1000);
+        } catch (e) {
+            console.log(`Erro esperado ao sacar valor alto: ${e.message}`);
+        }
+        try {
+            conta.depositar(-10);
+        } catch (e) {
+            console.log(`Erro esperado ao depositar valor negativo: ${e.message}`);
+        }
+    </script>
+</body>
+</html>

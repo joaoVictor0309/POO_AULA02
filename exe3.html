@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 3</title>
+</head>
+<body>
+    <script>
+        class Usuario {
+            #email;
+            #senha;
+            constructor(email, senha) {
+                this.#email = email;
+                this.#senha = senha;
+            }
+            autenticar(email, senha) {
+                return email === this.#email && senha === this.#senha;
+            }
+        }
+        const usuario = new Usuario("[email protected]", "1234");
+        console.log(`Login correto: ${usuario.autenticar("[email protected]", "1234")}`);
+        console.log(`Login com senha errada: ${usuario.autenticar("[email protected]", "errada")}`);
+        console.log(`Login com email errado: ${usuario.autenticar("[email protected]", "1234")}`);
+        console.log(`Tentativa de acessar diretamente usuario.email: ${usuario.email}`); // undefined, pois é privado
+    </script>
+</body>
+</html>
